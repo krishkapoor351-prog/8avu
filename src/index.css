@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Chocolate Theme Colors */
+    --chocolate-dark: 15 45% 23%;
+    --chocolate-medium: 25 50% 28%;
+    --chocolate-light: 30 55% 35%;
+    --cream: 35 100% 97%;
+    --cream-warm: 30 60% 94%;
+    --blush: 12 100% 82%;
+    --blush-soft: 350 60% 88%;
+    --gold: 35 60% 65%;
+    --gold-light: 40 70% 80%;
+    --cocoa-dust: 20 30% 45%;
+    
+    /* Semantic tokens */
+    --background: var(--cream);
+    --foreground: var(--chocolate-dark);
+    --card: var(--cream-warm);
+    --card-foreground: var(--chocolate-dark);
+    --popover: var(--cream);
+    --popover-foreground: var(--chocolate-dark);
+    --primary: var(--chocolate-medium);
+    --primary-foreground: 35 100% 97%;
+    --secondary: var(--blush-soft);
+    --secondary-foreground: var(--chocolate-dark);
+    --muted: var(--cream-warm);
+    --muted-foreground: var(--cocoa-dust);
+    --accent: var(--gold);
+    --accent-foreground: var(--chocolate-dark);
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 30% 85%;
+    --input: 30 30% 85%;
+    --ring: var(--chocolate-medium);
+    --radius: 1rem;
+    
+    /* Gradients */
+    --gradient-chocolate: linear-gradient(135deg, hsl(15 45% 23%) 0%, hsl(25 50% 28%) 50%, hsl(30 55% 35%) 100%);
+    --gradient-cream: linear-gradient(180deg, hsl(35 100% 97%) 0%, hsl(30 60% 94%) 100%);
+    --gradient-blush: linear-gradient(135deg, hsl(30 55% 35%) 0%, hsl(350 60% 88%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(30 60% 94%) 0%, hsl(35 100% 97%) 100%);
+  }
+
+  .dark {
+    --background: var(--chocolate-dark);
+    --foreground: var(--cream);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Chocolate Button Styles */
+  .btn-chocolate {
+    @apply relative px-8 py-4 rounded-full font-display font-semibold text-lg;
+    @apply bg-gradient-to-r from-chocolate-dark via-chocolate-medium to-chocolate-light;
+    @apply text-cream shadow-chocolate;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-105 hover:shadow-chocolate-lg;
+    @apply active:scale-95;
+  }
+  
+  .btn-cream {
+    @apply relative px-8 py-4 rounded-full font-display font-semibold text-lg;
+    @apply bg-cream text-chocolate-dark border-2 border-chocolate-light/30;
+    @apply shadow-soft transition-all duration-300 ease-out;
+    @apply hover:scale-105 hover:bg-cream-warm hover:shadow-chocolate;
+    @apply active:scale-95;
+  }
+  
+  /* Card Styles */
+  .card-chocolate {
+    @apply rounded-3xl p-6 md:p-8;
+    @apply bg-cream/90 backdrop-blur-sm;
+    @apply border border-chocolate-light/20;
+    @apply shadow-chocolate;
+  }
+  
+  /* Text Styles */
+  .text-chocolate-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-chocolate);
+  }
+  
+  /* Animation Classes */
+  .float-gentle {
+    animation: floatGentle 3s ease-in-out infinite;
+  }
+  
+  .bounce-soft {
+    animation: bounceSoft 2s ease-in-out infinite;
+  }
+  
+  .wiggle {
+    animation: wiggle 0.5s ease-in-out;
+  }
+  
+  .sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+  
+  .drift {
+    animation: drift 8s linear infinite;
+  }
+  
+  .spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  
+  .pulse-gentle {
+    animation: pulseGentle 2s ease-in-out infinite;
+  }
+  
+  .melt {
+    animation: melt 0.8s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  /* Shadow utilities */
+  .shadow-chocolate {
+    box-shadow: 0 4px 20px -4px hsl(25 50% 28% / 0.3),
+                0 8px 40px -8px hsl(15 45% 23% / 0.2);
+  }
+  
+  .shadow-chocolate-lg {
+    box-shadow: 0 8px 30px -4px hsl(25 50% 28% / 0.4),
+                0 16px 60px -8px hsl(15 45% 23% / 0.3);
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 20px -4px hsl(30 30% 50% / 0.15);
+  }
+  
+  .shadow-glow-gold {
+    box-shadow: 0 0 20px hsl(35 60% 65% / 0.4),
+                0 0 40px hsl(40 70% 80% / 0.2);
+  }
+}
+
+/* Keyframe Animations */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes drift {
+  0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(20px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes pulseGentle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+@keyframes melt {
+  0% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.8) scaleX(1.2); }
+  100% { transform: scaleY(0) scaleX(1.5); opacity: 0; }
+}
+
+@keyframes heartFloat {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+}
+
+@keyframes sprinkleFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes cocoaDrift {
+  0% { 
+    transform: translateY(100vh) translateX(0) rotate(0deg); 
+    opacity: 0; 
+  }
+  5% { opacity: 0.6; }
+  95% { opacity: 0.6; }
+  100% { 
+    transform: translateY(-20px) translateX(30px) rotate(180deg); 
+    opacity: 0; 
+  }
+}
+
+@keyframes wink {
+  0%, 45%, 55%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+@keyframes clap {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg) translateX(-5px); }
+  75% { transform: rotate(15deg) translateX(5px); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-wink {
+  animation: wink 0.3s ease-in-out;
+}
+
+.animate-clap {
+  animation: clap 0.4s ease-in-out;
+}
+
+.animate-pop-in {
+  animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-heart-float {
+  animation: heartFloat 2s ease-out forwards;
+}
+
+.animate-cocoa-drift {
+  animation: cocoaDrift 10s linear infinite;
+}
+
+.animate-sprinkle-fall {
+  animation: sprinkleFall 4s linear infinite;
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.4s ease-out;
+}
+
+.page-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.4s ease-out;
+}
